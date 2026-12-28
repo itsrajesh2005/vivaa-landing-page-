@@ -53,7 +53,6 @@ figure {
 }
 h1,
 h2,
-.brand,
 .tagline {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
@@ -82,19 +81,27 @@ header {
   border-bottom: 1px solid #e0dcce;
 }
 .header-inner {
-  height: 76px;
+  height: 79px;
   display: flex;
   align-items: center;
   gap: 21px;
 }
-.brand {
-  font-size: 32px;
-  letter-spacing: 0.12em;
+.header-logos {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.brand img {
+  display: block;
+  height: auto;
+  max-height: clamp(42px, 6.25vw, 50px);
+  width: auto;
 }
 .brandline {
-  height: 31px;
+  height: 32px;
   width: 1px;
-  background: #cfc9bb;
+  background: #c9c7c2;
 }
 .logo {
   width: 99px;
@@ -695,9 +702,6 @@ footer .legal-disclaimer {
   }
 }
 @media (max-width: 960px) {
-  .header-inner {
-    height: 66px;
-  }
   .menu {
     display: grid;
     place-items: center;
@@ -754,13 +758,6 @@ footer .legal-disclaimer {
   }
   .header-inner {
     gap: 12px;
-    height: 61px;
-  }
-  .brand {
-    font-size: 26px;
-  }
-  .brandline {
-    height: 24px;
   }
   .logo {
     width: 73px;
@@ -946,17 +943,11 @@ footer .legal-disclaimer {
     font-size: clamp(58px, 16vw, 77px);
   }
 }
-header,
-.header-inner {
-  transition:
-    height 0.25s,
-    box-shadow 0.25s;
+header {
+  transition: box-shadow 0.25s;
 }
 header.compact {
   box-shadow: 0 3px 18px #25322416;
-}
-header.compact .header-inner {
-  height: 64px;
 }
 #site-nav a {
   position: relative;
@@ -1327,9 +1318,6 @@ footer .illustration-note {
   }
 }
 @media (max-width: 700px) {
-  header.compact .header-inner {
-    height: 55px;
-  }
   .hero-progress {
     bottom: auto;
     top: 438px;

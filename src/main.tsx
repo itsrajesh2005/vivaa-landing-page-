@@ -115,13 +115,18 @@ function Header() {
   return (
     <header className={compact ? "compact" : ""}>
       <div className="header-inner">
-        <a className="brand" href="#home" aria-label="VIVAA home">
-          VIVAA
-        </a>
-        <span className="brandline" />
-        <a href={project.website} aria-label="StepsStone website">
-          <Logo />
-        </a>
+        <div className="header-logos">
+          <a className="brand" href="#home" aria-label="VIVAA home" onClick={() => set(false)}>
+            <picture>
+              <source srcSet="/images/vivaa-logo.webp" type="image/webp" />
+              <img src="/images/vivaa-logo-transparent.png" width="858" height="708" alt="VIVAA Luxury Condominium" />
+            </picture>
+          </a>
+          <span className="brandline" aria-hidden="true" />
+          <a href={project.website} aria-label="StepsStone website">
+            <Logo />
+          </a>
+        </div>
         <nav className={open ? "opened" : ""} id="site-nav">
           {nav.map(([label, id]) => (
             <a
